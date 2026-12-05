@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "type": "service",
+  "name": "query",
+  "path": "/query",
+  "hash": "fe74aad9628b3eb4f727352d950d8f32",
+  "image": {
+    "name": "mongo",
+    "version": "8.3.7"
+  },
+  "command": [
+    "mongos"
+  ],
+  "args": [
+    "--configdb",
+    "cfg/1.localhost:27019,2.localhost:27019,3.localhost:27019",
+    "--bind_ip",
+    "${INSTANCE}.localhost"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "GOSU_VERSION",
+      "value": "1.19"
+    },
+    {
+      "key": "JSYAML_VERSION",
+      "value": "3.13.1"
+    },
+    {
+      "key": "JSYAML_CHECKSUM",
+      "value": "662e32319bdd378e91f67578e56a34954b0a2e33aca11d70ab9f4826af24b941"
+    },
+    {
+      "key": "MONGO_PACKAGE",
+      "value": "mongodb-org"
+    },
+    {
+      "key": "MONGO_REPO",
+      "value": "repo.mongodb.org"
+    },
+    {
+      "key": "MONGO_MAJOR",
+      "value": "8.3"
+    },
+    {
+      "key": "MONGO_VERSION",
+      "value": "8.3.7"
+    },
+    {
+      "key": "HOME",
+      "value": "/data/db"
+    },
+    {
+      "key": "GLIBC_TUNABLES",
+      "value": "glibc.pthread.rseq=0"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    },
+    {
+      "key": "com.microstacks.require.endpoint",
+      "value": "127.0.0.1:27019,127.0.0.2:27019,127.0.0.3:27019,127.0.0.1:27018,127.0.0.2:27018,127.0.0.1:27028,127.0.0.2:27028"
+    }
+  ],
+  "volumes": [
+    {
+      "type": "volume",
+      "target": "/data/db"
+    },
+    {
+      "type": "volume",
+      "target": "/data/configdb"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 27017,
+      "protocol": "tcp"
+    }
+  ],
+  "labels": {
+    "org.opencontainers.image.version": "24.04"
+  },
+  "mode": "relative",
+  "rank": 2,
+  "health": {
+    "Disabled": true
+  }
+}

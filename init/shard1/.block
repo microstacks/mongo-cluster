@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "type": "service",
+  "name": "shard1",
+  "path": "/init/shard1",
+  "hash": "20e07a296e9c0d59178de1af69c9068f",
+  "image": {
+    "name": "mongo",
+    "version": "8.3.7"
+  },
+  "env": [
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 27028,
+      "protocol": "tcp"
+    }
+  ],
+  "link": "mongo-cluster/query/shard1",
+  "mode": "relative",
+  "rank": 2,
+  "health": {}
+}

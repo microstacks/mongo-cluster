@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "type": "service",
+  "name": "shard0",
+  "path": "/query/config/shard0",
+  "hash": "df4c57cd701a1dc7f033a1438c7dbd89",
+  "image": {
+    "name": "mongo",
+    "version": "8.3.7"
+  },
+  "env": [
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 27018,
+      "protocol": "tcp"
+    }
+  ],
+  "link": "mongo-cluster/query/shard0",
+  "mode": "relative",
+  "rank": 2,
+  "health": {}
+}

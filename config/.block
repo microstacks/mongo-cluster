@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "type": "service",
+  "name": "config",
+  "path": "/config",
+  "hash": "52c95e5a110ced1945469807c7dee819",
+  "image": {
+    "name": "alpine/mongosh",
+    "version": "latest"
+  },
+  "command": [
+    "mongosh"
+  ],
+  "args": [
+    "--host",
+    "127.0.0.1:27017",
+    "--quiet",
+    "--eval",
+    "function waitForPrimary(port) {\n     const members = [\"127.0.0.1:\" + port, \"127.0.0.2:\" + port];\n     for (let attempt = 0; attempt \u003c 60; attempt++) {\n       for (const member of members) {\n         try {\n           const admin = new Mongo(\"mongodb://\" + member + \"/?directConnection=true\u0026serverSelectionTimeoutMS=1000\").getDB(\"admin\");\n           if (admin.runCommand({hello:1}).isWritablePrimary) { return; }\n         } catch (_) {}\n       }\n       sleep(1000);\n     }\n     throw new Error(\"replica set has no primary among \" + members.join(\", \"));\n   }\n   function addShard(name, address) {\n     for (let attempt = 0; attempt \u003c 12; attempt++) {\n       try {\n         const listed = db.adminCommand({listShards:1});\n         if (listed.ok \u0026\u0026 listed.shards.some(shard =\u003e shard._id === name)) { return; }\n         const result = db.adminCommand({addShard:address,maxTimeMS:5000});\n         if (result.ok) { return; }\n       } catch (_) {}\n       sleep(1000);\n     }\n     throw new Error(\"unable to add shard \" + address);\n   }\n   waitForPrimary(27018);\n   waitForPrimary(27028);\n   addShard(\"shard0\", \"shard0/1.localhost:27018,2.localhost:27018\");\n   addShard(\"shard1\", \"shard1/1.localhost:27028,2.localhost:27028\");\n   print(\"config-ready\");"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "NODE_VERSION",
+      "value": "18.18.2"
+    },
+    {
+      "key": "YARN_VERSION",
+      "value": "1.22.19"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    },
+    {
+      "key": "com.microstacks.require.endpoint",
+      "value": "127.0.0.1:27017,127.0.0.1:27018,127.0.0.2:27018,127.0.0.1:27028,127.0.0.2:27028"
+    }
+  ],
+  "labels": {
+    "com.microstacks.restart.policy": "none"
+  },
+  "mode": "relative",
+  "rank": 2,
+  "health": {
+    "Disabled": true
+  }
+}

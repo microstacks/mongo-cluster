@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "type": "service",
+  "name": "shard1",
+  "path": "/query/shard1",
+  "hash": "ef5d42b490b3388a0108613e05bf6c55",
+  "image": {
+    "name": "mongo",
+    "version": "8.3.7"
+  },
+  "command": [
+    "mongod"
+  ],
+  "args": [
+    "--shardsvr",
+    "--replSet",
+    "shard1",
+    "--bind_ip",
+    "${INSTANCE}.localhost",
+    "--port",
+    "27028",
+    "--wiredTigerCacheSizeGB",
+    "0.25"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "GOSU_VERSION",
+      "value": "1.19"
+    },
+    {
+      "key": "JSYAML_VERSION",
+      "value": "3.13.1"
+    },
+    {
+      "key": "JSYAML_CHECKSUM",
+      "value": "662e32319bdd378e91f67578e56a34954b0a2e33aca11d70ab9f4826af24b941"
+    },
+    {
+      "key": "MONGO_PACKAGE",
+      "value": "mongodb-org"
+    },
+    {
+      "key": "MONGO_REPO",
+      "value": "repo.mongodb.org"
+    },
+    {
+      "key": "MONGO_MAJOR",
+      "value": "8.3"
+    },
+    {
+      "key": "MONGO_VERSION",
+      "value": "8.3.7"
+    },
+    {
+      "key": "HOME",
+      "value": "/data/db"
+    },
+    {
+      "key": "GLIBC_TUNABLES",
+      "value": "glibc.pthread.rseq=0"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    }
+  ],
+  "volumes": [
+    {
+      "type": "volume",
+      "target": "/data/db"
+    },
+    {
+      "type": "volume",
+      "target": "/data/configdb"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 27028,
+      "protocol": "tcp"
+    }
+  ],
+  "labels": {
+    "org.opencontainers.image.version": "24.04"
+  },
+  "mode": "relative",
+  "rank": 2,
+  "health": {
+    "Disabled": true
+  }
+}

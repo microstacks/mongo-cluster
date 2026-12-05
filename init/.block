@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "type": "service",
+  "name": "init",
+  "path": "/init",
+  "hash": "866ff294d6eb9a4084e527302e6d7876",
+  "image": {
+    "name": "alpine/mongosh",
+    "version": "latest"
+  },
+  "command": [
+    "mongosh"
+  ],
+  "args": [
+    "--nodb",
+    "--quiet",
+    "--eval",
+    "function initiate(address, config) {\n     let last;\n     for (let attempt = 0; attempt \u003c 60; attempt++) {\n       try {\n         const result = new Mongo(address).getDB(\"admin\").runCommand({replSetInitiate:config});\n         if (result.ok || result.codeName === \"AlreadyInitialized\") { return; }\n         last = JSON.stringify(result);\n       } catch (error) {\n         if (error.codeName === \"AlreadyInitialized\" || error.code === 23) { return; }\n         last = error.message;\n       }\n       sleep(1000);\n     }\n     throw new Error(\"unable to initiate replica set at \" + address + \": \" + last);\n   }\n   initiate(\"127.0.0.1:27019\", {_id:\"cfg\",configsvr:true,members:[{_id:0,host:\"1.localhost:27019\"},{_id:1,host:\"2.localhost:27019\"},{_id:2,host:\"3.localhost:27019\"}]});\n   initiate(\"127.0.0.1:27018\", {_id:\"shard0\",members:[{_id:0,host:\"1.localhost:27018\"},{_id:1,host:\"2.localhost:27018\"}]});\n   initiate(\"127.0.0.1:27028\", {_id:\"shard1\",members:[{_id:0,host:\"1.localhost:27028\"},{_id:1,host:\"2.localhost:27028\"}]});\n   print(\"init-ready\");"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "NODE_VERSION",
+      "value": "18.18.2"
+    },
+    {
+      "key": "YARN_VERSION",
+      "value": "1.22.19"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    },
+    {
+      "key": "com.microstacks.require.endpoint",
+      "value": "127.0.0.1:27019,127.0.0.2:27019,127.0.0.3:27019,127.0.0.1:27018,127.0.0.2:27018,127.0.0.1:27028,127.0.0.2:27028"
+    }
+  ],
+  "labels": {
+    "com.microstacks.restart.policy": "none"
+  },
+  "mode": "relative",
+  "rank": 2,
+  "health": {
+    "Disabled": true
+  }
+}

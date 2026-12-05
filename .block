@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "type": "component",
+  "name": "haohanyang/compass-web",
+  "path": "/",
+  "hash": "d245951438d9e5364a6d5a549deb6ec9",
+  "image": {
+    "name": "haohanyang/compass-web",
+    "version": "latest"
+  },
+  "command": [
+    "docker-entrypoint.sh"
+  ],
+  "args": [
+    "compass-web",
+    "--host",
+    "0.0.0.0"
+  ],
+  "env": [
+    {
+      "key": "PATH",
+      "value": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+      "key": "NODE_VERSION",
+      "value": "24.22.1"
+    },
+    {
+      "key": "YARN_VERSION",
+      "value": "1.22.22"
+    },
+    {
+      "key": "CW_MONGO_URI",
+      "value": "mongodb://127.0.0.1:27017"
+    },
+    {
+      "key": "com.microstacks.block.bind",
+      "value": "true"
+    },
+    {
+      "key": "com.microstacks.require.endpoint",
+      "value": "127.0.0.1:27017"
+    }
+  ],
+  "endpoints": [
+    {
+      "port": 8080,
+      "protocol": "tcp",
+      "virtual": 80
+    }
+  ],
+  "labels": {
+    "com.microstacks.block.http.port": "8080"
+  },
+  "mode": "relative",
+  "rank": 1,
+  "health": {
+    "Disabled": true
+  }
+}
