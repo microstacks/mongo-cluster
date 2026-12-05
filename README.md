@@ -5,28 +5,45 @@ Change License: MPL-2.0 (see LICENSE). -->
 
 # MongoDB Sharded Cluster
 
-Run a query router, three config servers, and two two-member shards behind Compass Web.
+Requires [Microstacks alpha.2](https://github.com/microstacks/shell/releases/tag/v0.1.0-alpha.2) or later.
 
-This repository is a [Microstacks Block Stack](https://github.com/microstacks/stack).
-Use a [Shell](https://github.com/microstacks/shell) build with GitHub deployment
-support; the published alpha.1 binary does not include it.
+## Structure
+
+Router: Caddy.
+
+```text
+/                      Compass Web (component)
+|-- query              mongos (service)
+|   |-- config         Config servers (service: 3 instances)
+|   |   |-- config     -> /query/config
+|   |   |-- shard0     -> /query/shard0
+|   |   `-- shard1     -> /query/shard1
+|   |-- query          -> /query
+|   |-- shard0         Shard 0 (service: 2 instances)
+|   |   |-- config     -> /query/config
+|   |   `-- shard0     -> /query/shard0
+|   `-- shard1         Shard 1 (service: 2 instances)
+|       |-- config     -> /query/config
+|       `-- shard1     -> /query/shard1
+|-- init               Replica set setup (one-shot service)
+|   |-- config         -> /query/config
+|   |-- shard0         -> /query/shard0
+|   `-- shard1         -> /query/shard1
+`-- config             Shard registration (one-shot service)
+    |-- query          -> /query
+    |-- shard0         -> /query/shard0
+    `-- shard1         -> /query/shard1
+```
 
 ## Deploy
 
 ```sh
-stack deploy --stage github.com/microstacks/mongo-cluster
-stack scale mongo-cluster.microstacks.local/query/config
-stack scale mongo-cluster.microstacks.local/query/config
-stack scale mongo-cluster.microstacks.local/query/shard0
-stack scale mongo-cluster.microstacks.local/query/shard1
+stack deploy --stage github.com/microstacks/mongo-cluster && \
+stack scale mongo-cluster.microstacks.local/query/config && \
+stack scale mongo-cluster.microstacks.local/query/config && \
+stack scale mongo-cluster.microstacks.local/query/shard0 && \
+stack scale mongo-cluster.microstacks.local/query/shard1 && \
 stack snap -r mongo-cluster.microstacks.local
-stack ps -r mongo-cluster.microstacks.local
 ```
 
-Visit [mongo-cluster.microstacks.local](http://mongo-cluster.microstacks.local/). Allow for several database processes on the same host. Once the `init` and `config` jobs succeed, open Compass Web.
-
-## Clean Up
-
-```sh
-stack kill -r mongo-cluster.microstacks.local
-```
+Open [Compass Web](http://mongo-cluster.microstacks.local/) after the `init` and `config` jobs complete.
